@@ -1,0 +1,19 @@
+---
+import { site } from "../data/site";
+
+const resumeHref = `${import.meta.env.BASE_URL}Alex_Plyushchay_Resume.pdf`;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.github} target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href={resumeHref} target="_blank" rel="noopener">CV</a></li>
+    </ul>
+    <p class="footer-note">
+      I also ship indie apps at <a href={site.studio} target="_blank" rel="noopener">specktronica.com</a>.
+    </p>
+  </div>
+</footer>

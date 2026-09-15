@@ -1,0 +1,37 @@
+---
+const resumeHref = `${import.meta.env.BASE_URL}Alex_Plyushchay_Resume.pdf`;
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="wordmark" href="#top">Alex Plyushchay</a>
+    <nav class="header-nav" aria-label="Page">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="nav-cta" href={resumeHref} target="_blank" rel="noopener">CV</a>
+      <a class="nav-cta" href="https://www.linkedin.com/in/aplyushchay" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.header-nav a[href^="#"]')];
+  const sections = links
+    .map((link) => document.querySelector(link.hash))
+    .filter((section): section is Element => section instanceof Element);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        links.forEach((link) => {
+          link.classList.toggle("is-active", link.hash === `#${entry.target.id}`);
+        });
+      }
+    },
+    { rootMargin: "-35% 0px -55% 0px", threshold: 0 },
+  );
+
+  sections.forEach((section) => observer.observe(section));
+</script>
